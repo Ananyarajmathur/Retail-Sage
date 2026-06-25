@@ -3,11 +3,11 @@
 import { cn } from '@/lib/utils';
 import { 
   MessageSquarePlus, 
-  MessageSquare, 
-  Columns, 
+  Layout, 
   Database,
   Table,
-  Check
+  Sparkles,
+  CheckCircle2
 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import type { ChatStatus } from 'ai';
@@ -62,57 +62,47 @@ export function GlobalHeader({
   }, []);
 
   return (
-    <header className="relative z-50 h-12 w-full border-b border-[#27272A] bg-[#111113] px-4">
+    <header className="relative z-50 h-20 w-full border-b border-primary/10 bg-gradient-to-r from-[#0F0F1A]/90 via-[#121220]/85 to-[#0F0F1A]/90 backdrop-blur-xl px-8">
       <div className="flex h-full items-center justify-between">
-        {/* Left Section: Brand & Core Model selector */}
-        <div className="flex items-center gap-3">
-          <div className="flex items-center gap-2">
-            <div className="flex h-7 w-7 items-center justify-center rounded border border-[#27272A] bg-[#09090B]">
-              <Database className="h-4 w-4 text-[#A1A1AA]" />
+        {/* Left Section: Brand */}
+        <div className="flex items-center gap-6">
+          <div className="flex items-center gap-4">
+            <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-primary to-accent shadow-lg shadow-primary/30 animate-pulse-glow">
+              <Sparkles className="h-7 w-7 text-white" />
             </div>
-            <h1 className="font-display text-[11px] font-bold uppercase tracking-wider text-[#FAFAFA]">
-              Nexus Workspace
-            </h1>
+            <div>
+              <h1 className="text-2xl font-extrabold font-display gradient-text leading-tight">
+                Retail Sage
+              </h1>
+              <p className="text-sm text-slate-400">AI-Powered Retail Intelligence</p>
+            </div>
           </div>
           
-          <div className="h-4 w-[1px] bg-[#27272A]" />
+          <div className="h-10 w-px bg-gradient-to-b from-transparent via-primary/30 to-transparent" />
 
-          <div className="flex items-center gap-1.5 text-[10px]">
-            <span className="text-[#A1A1AA] font-mono">Model:</span>
-            <select
-              value={selectedModel}
-              onChange={(e) => onModelChange(e.target.value)}
-              className="bg-transparent text-[#6366f1] font-mono font-bold cursor-pointer hover:text-indigo-400 focus:outline-none border-none p-0 pr-1 m-0 text-[10px]"
-            >
-              <option value="gemini-2.5-flash" className="bg-[#111113] text-[#FAFAFA]">Gemini 2.5 Flash</option>
-              <option value="qwen/qwen3-32b" className="bg-[#111113] text-[#FAFAFA]">Qwen3 32B</option>
-              <option value="openai/gpt-oss-120b" className="bg-[#111113] text-[#FAFAFA]">GPT-OSS 120B</option>
-            </select>
-          </div>
-
-          <div className="h-4 w-[1px] bg-[#27272A]" />
-
+          {/* DB Status */}
           <div className={cn(
-            "flex items-center gap-1.5 rounded px-2 py-0.5 text-[9px] font-mono border",
+            "flex items-center gap-3 rounded-2xl px-5 py-2.5 text-sm font-semibold transition-all",
             dbStatus === 'online' 
-              ? "border-emerald-500/20 bg-emerald-500/5 text-emerald-400"
-              : "border-[#27272A] bg-zinc-900 text-[#A1A1AA]"
+              ? "bg-gradient-to-r from-emerald-500/10 to-cyan-500/10 text-emerald-400 border border-emerald-500/30"
+              : "bg-slate-900/50 text-slate-400 border border-slate-700/50"
           )}>
-            <span className={cn(
-              "h-1 w-1 rounded-full",
-              dbStatus === 'online' ? "bg-emerald-400 animate-pulse-subtle" : "bg-zinc-650"
-            )} />
-            <span className="uppercase tracking-wider font-bold">
-              {dbStatus === 'online' ? 'Turso DB' : 'Checking'}
+            {dbStatus === 'online' ? (
+              <CheckCircle2 className="h-5 w-5" />
+            ) : (
+              <Database className="h-5 w-5 animate-pulse" />
+            )}
+            <span>
+              {dbStatus === 'online' ? 'Database Connected' : 'Connecting...'}
             </span>
           </div>
         </div>
 
-        {/* Center Section: Workspace Navigation Tabs (Visible on Desktop) */}
-        <div className="hidden lg:flex items-center gap-1 bg-[#09090B] p-0.5 rounded border border-[#27272A]">
+        {/* Center Section: Navigation Tabs */}
+        <div className="hidden lg:flex items-center gap-3 bg-slate-900/50 p-2 rounded-2xl border border-slate-700/50">
           {[
-            { id: 'schema', label: 'Database Inspector', icon: Database },
-            { id: 'explorer', label: 'Evidence Grid', icon: Table },
+            { id: 'schema', label: 'Data Schema', icon: Database },
+            { id: 'explorer', label: 'Results', icon: Table },
           ].map((tab) => {
             const isActive = activeTab === tab.id;
             const TabIcon = tab.icon;
@@ -122,30 +112,44 @@ export function GlobalHeader({
                 key={tab.id}
                 onClick={() => onTabChange(tab.id as 'schema' | 'explorer')}
                 className={cn(
-                  'flex items-center gap-2 px-3 py-1 text-[10px] font-bold uppercase tracking-wider transition-all rounded cursor-pointer font-display border',
+                  'flex items-center gap-2.5 px-5 py-2.5 rounded-xl text-sm font-semibold transition-all cursor-pointer',
                   isActive
-                    ? 'bg-[#111113] text-[#FAFAFA] border-[#27272A] shadow-sm font-extrabold'
-                    : 'text-[#A1A1AA] hover:text-[#FAFAFA] border-transparent hover:bg-zinc-900/30'
+                    ? 'bg-gradient-to-r from-primary/30 to-secondary/30 text-white border border-primary/40 shadow-lg shadow-primary/20'
+                    : 'text-slate-400 hover:text-white hover:bg-slate-800/50'
                 )}
               >
-                <TabIcon className="h-3.5 w-3.5 text-[#A1A1AA]" />
+                <TabIcon className="h-5 w-5" />
                 <span>{tab.label}</span>
                 {tab.id === 'explorer' && hasResults && (
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#6366f1] inline-block shadow-[0_0_4px_rgba(99,102,241,0.6)]" />
+                  <span className="h-3 w-3 rounded-full bg-gradient-to-r from-primary to-accent animate-pulse shadow-[0_0_12px_rgba(124,58,237,0.5)]" />
                 )}
               </button>
             );
           })}
         </div>
 
-        {/* Right Section: Focus Layout controllers & New Chat */}
-        <div className="flex items-center gap-3">
-          {/* Desktop Layout Selectors (Hidden on Mobile) */}
-          <div className="hidden lg:flex items-center bg-[#09090B] p-0.5 rounded border border-[#27272A]">
+        {/* Right Section */}
+        <div className="flex items-center gap-5">
+          {/* Model Selector */}
+          <div className="hidden md:flex items-center gap-3">
+            <span className="text-sm text-slate-400 font-medium">Model:</span>
+            <select
+              value={selectedModel}
+              onChange={(e) => onModelChange(e.target.value)}
+              className="bg-slate-900/60 text-slate-100 text-sm font-medium px-4 py-2.5 rounded-xl border border-slate-700/50 focus:outline-none focus:border-primary/40 cursor-pointer transition-all"
+            >
+              <option value="gemini-2.5-flash" className="bg-slate-900">Gemini</option>
+              <option value="qwen/qwen3-32b" className="bg-slate-900">Qwen</option>
+              <option value="openai/gpt-oss-120b" className="bg-slate-900">GPT-OSS</option>
+            </select>
+          </div>
+
+          {/* Layout Selectors */}
+          <div className="hidden lg:flex items-center gap-2 bg-slate-900/50 p-2 rounded-2xl border border-slate-700/50">
             {[
-              { id: 'chat-focus', label: 'Investigation Panel Only', icon: MessageSquare },
-              { id: 'split', label: 'Split Workspace', icon: Columns },
-              { id: 'workspace-focus', label: 'Data Panel Only', icon: Database },
+              { id: 'chat-focus', label: 'Chat Only', icon: MessageSquarePlus },
+              { id: 'split', label: 'Split View', icon: Layout },
+              { id: 'workspace-focus', label: 'Data Only', icon: Table },
             ].map((layout) => {
               const isActive = desktopFocus === layout.id;
               const LayoutIcon = layout.icon;
@@ -155,33 +159,33 @@ export function GlobalHeader({
                   key={layout.id}
                   onClick={() => onFocusChange(layout.id as any)}
                   className={cn(
-                    'flex h-7 w-7 items-center justify-center rounded transition-all cursor-pointer border',
+                    'flex h-11 w-11 items-center justify-center rounded-xl transition-all cursor-pointer',
                     isActive
-                      ? 'bg-[#111113] text-[#6366f1] border-[#27272A]'
-                      : 'text-[#A1A1AA] hover:text-[#FAFAFA] border-transparent hover:bg-[#111113]/40'
+                      ? 'bg-gradient-to-br from-primary to-secondary text-white shadow-lg shadow-primary/30'
+                      : 'text-slate-400 hover:text-white hover:bg-slate-800/50'
                   )}
                   title={layout.label}
                 >
-                  <LayoutIcon className="h-3.5 w-3.5" />
+                  <LayoutIcon className="h-5 w-5" />
                 </button>
               );
             })}
           </div>
 
-          {/* New Investigation Button */}
+          {/* New Chat Button */}
           <button
             onClick={onNewChat}
             disabled={!canNewChat}
             className={cn(
-              'group flex items-center gap-1.5 rounded border px-3 py-1.5 text-[10px] font-bold transition-all uppercase tracking-wider font-display cursor-pointer',
+              'flex items-center gap-2.5 rounded-2xl px-6 py-3 text-sm font-bold transition-all cursor-pointer',
               canNewChat
-                ? 'border-[#27272A] bg-[#161619] text-[#FAFAFA] hover:bg-[#27272A] hover:text-white'
-                : 'cursor-not-allowed border-[#27272A]/40 text-[#A1A1AA]/40 bg-transparent'
+                ? 'primary-btn'
+                : 'cursor-not-allowed bg-slate-800/50 text-slate-500 border border-slate-700/50'
             )}
-            title="Start a new database investigation"
+            title="Start a new chat"
           >
-            <MessageSquarePlus className="h-3.5 w-3.5" />
-            <span>New Investigation</span>
+            <MessageSquarePlus className="h-5 w-5" />
+            <span>New Chat</span>
           </button>
         </div>
       </div>

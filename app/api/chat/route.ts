@@ -74,35 +74,69 @@ export async function POST(req: Request) {
 
     let step = 0;
 
+    // Check for required API keys
+    const selected = modelId || 'gemini-2.5-flash';
+    const hasGoogleKey = !!process.env.GOOGLE_GENERATIVE_AI_API_KEY;
+    const hasGroqKey = !!process.env.GROQ_API_KEY;
+
+    if (selected === 'gemini-2.5-flash' && !hasGoogleKey && !hasGroqKey) {
+      return new Response(
+        JSON.stringify({
+          error: 'AI API keys are missing! Please add GOOGLE_GENERATIVE_AI_API_KEY or GROQ_API_KEY to your .env.local file to use the chat feature.',
+        }),
+        { status: 400, headers: { 'Content-Type': 'application/json' } }
+      );
+    }
+
     // Build model list for fallback chain
     const modelList: LanguageModelV3[] = [];
-    const selected = modelId || 'gemini-2.5-flash';
 
     if (selected === 'gemini-2.5-flash') {
-      modelList.push(google('gemini-2.5-flash'));
-      if (process.env.GROQ_API_KEY) {
+      if (hasGoogleKey) {
+        modelList.push(google('gemini-2.5-flash'));
+      }
+      if (hasGroqKey) {
         modelList.push(groq('qwen/qwen3-32b'));
         modelList.push(groq('openai/gpt-oss-120b'));
       }
     } else if (selected === 'qwen/qwen3-32b') {
-      if (!process.env.GROQ_API_KEY) {
+      if (!hasGroqKey) {
         return new Response(
-          'Groq API Key (GROQ_API_KEY) is missing. Please add it to your local environment (.env.local) to use Qwen models.',
-          { status: 400 }
+          JSON.stringify({
+            error: 'Groq API Key (GROQ_API_KEY) is missing. Please add it to your local environment (.env.local) to use Qwen models.',
+          }),
+          { status: 400, headers: { 'Content-Type': 'application/json' } }
         );
       }
       modelList.push(groq('qwen/qwen3-32b'));
       modelList.push(groq('openai/gpt-oss-120b'));
     } else if (selected === 'openai/gpt-oss-120b') {
-      if (!process.env.GROQ_API_KEY) {
+      if (!hasGroqKey) {
         return new Response(
-          'Groq API Key (GROQ_API_KEY) is missing. Please add it to your local environment (.env.local) to use GPT-OSS models.',
-          { status: 400 }
+          JSON.stringify({
+            error: 'Groq API Key (GROQ_API_KEY) is missing. Please add it to your local environment (.env.local) to use GPT-OSS models.',
+          }),
+          { status: 400, headers: { 'Content-Type': 'application/json' } }
         );
       }
       modelList.push(groq('openai/gpt-oss-120b'));
     } else {
-      modelList.push(google('gemini-2.5-flash'));
+      if (hasGoogleKey) {
+        modelList.push(google('gemini-2.5-flash'));
+      }
+      if (hasGroqKey) {
+        modelList.push(groq('qwen/qwen3-32b'));
+        modelList.push(groq('openai/gpt-oss-120b'));
+      }
+    }
+
+    if (modelList.length === 0) {
+      return new Response(
+        JSON.stringify({
+          error: 'No available AI models! Please add GOOGLE_GENERATIVE_AI_API_KEY or GROQ_API_KEY to your .env.local file.',
+        }),
+        { status: 400, headers: { 'Content-Type': 'application/json' } }
+      );
     }
 
     const modelInstance = new FallbackLanguageModel(modelList);

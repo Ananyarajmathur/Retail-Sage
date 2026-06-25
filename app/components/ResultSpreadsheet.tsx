@@ -36,13 +36,13 @@ function rowsToCsv(rows: Record<string, unknown>[]): string {
 export function ResultSpreadsheet({ result }: ResultSpreadsheetProps) {
   if (!result) {
     return (
-      <div className="flex flex-1 flex-col items-center justify-center p-8 text-center h-full bg-[#111113]">
-        <div className="mb-2 flex h-8 w-8 items-center justify-center rounded border border-[#27272A] bg-[#09090B] text-[#A1A1AA]">
-          <Table className="h-4 w-4" />
+      <div className="flex flex-1 flex-col items-center justify-center p-10 text-center h-full bg-slate-900/30">
+        <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl border border-primary/30 bg-primary-muted text-primary animate-pulse-glow">
+          <Table className="h-6 w-6" />
         </div>
-        <p className="text-xs font-bold text-[#FAFAFA] uppercase tracking-wider">Spreadsheet Vacant</p>
-        <p className="max-w-xs text-[10px] text-[#A1A1AA] mt-1 leading-relaxed font-mono">
-          Execute a query in the prompt capsule. Output rows will populate here as evidence.
+        <p className="text-xs font-bold gradient-text uppercase tracking-widest">Spreadsheet Vacant</p>
+        <p className="max-w-xs text-sm text-slate-400 mt-3 leading-relaxed font-sans">
+          Execute a query in the prompt. Output rows will populate here as evidence.
         </p>
       </div>
     );
@@ -50,13 +50,13 @@ export function ResultSpreadsheet({ result }: ResultSpreadsheetProps) {
 
   if (!result.success) {
     return (
-      <div className="flex flex-1 flex-col items-center justify-center p-8 text-center h-full bg-[#111113]">
-        <div className="mb-2 flex h-8 w-8 items-center justify-center rounded border border-red-500/20 bg-red-500/5 text-red-400">
-          <AlertCircle className="h-4 w-4" />
+      <div className="flex flex-1 flex-col items-center justify-center p-10 text-center h-full bg-slate-900/30">
+        <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl border border-red-500/30 bg-red-500/10 text-red-400">
+          <AlertCircle className="h-6 w-6" />
         </div>
-        <p className="text-xs font-bold text-red-400 uppercase tracking-wider">Query Error</p>
-        <p className="max-w-xs text-[10px] text-[#A1A1AA] mt-1 leading-relaxed font-mono">
-          Syntax issue or table constraint failed. Check the execution logs timeline for details.
+        <p className="text-xs font-bold text-red-400 uppercase tracking-widest">Query Error</p>
+        <p className="max-w-xs text-sm text-slate-400 mt-3 leading-relaxed font-sans">
+          Syntax issue or table constraint failed. Check the execution logs for details.
         </p>
       </div>
     );
@@ -65,12 +65,12 @@ export function ResultSpreadsheet({ result }: ResultSpreadsheetProps) {
   const rows = result.rows || [];
   if (rows.length === 0) {
     return (
-      <div className="flex flex-1 flex-col items-center justify-center p-8 text-center h-full bg-[#111113]">
-        <div className="mb-2 flex h-8 w-8 items-center justify-center rounded border border-[#27272A] bg-[#09090B] text-[#A1A1AA]">
-          <Table className="h-4 w-4" />
+      <div className="flex flex-1 flex-col items-center justify-center p-10 text-center h-full bg-slate-900/30">
+        <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl border border-slate-700/50 bg-slate-900/70 text-slate-400">
+          <Table className="h-6 w-6" />
         </div>
-        <p className="text-xs font-bold text-[#FAFAFA] uppercase tracking-wider">Empty Set</p>
-        <p className="max-w-xs text-[10px] text-[#A1A1AA] mt-1 leading-relaxed font-mono">
+        <p className="text-xs font-bold text-slate-200 uppercase tracking-widest">Empty Set</p>
+        <p className="max-w-xs text-sm text-slate-400 mt-3 leading-relaxed font-sans">
           Query completed successfully but returned 0 rows.
         </p>
       </div>
@@ -85,7 +85,7 @@ export function ResultSpreadsheet({ result }: ResultSpreadsheetProps) {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'query-evidence.csv';
+    a.download = 'query-results.csv';
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -96,38 +96,38 @@ export function ResultSpreadsheet({ result }: ResultSpreadsheetProps) {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'query-evidence.json';
+    a.download = 'query-results.json';
     a.click();
     URL.revokeObjectURL(url);
   };
 
   return (
-    <div className="flex flex-1 flex-col overflow-hidden h-full bg-[#111113]">
+    <div className="flex flex-1 flex-col overflow-hidden h-full bg-slate-900/30">
       {/* Evidence Tools Bar */}
-      <div className="flex items-center justify-between border-b border-[#27272A] bg-[#09090B] px-4 py-2">
-        <div className="flex items-center gap-2">
-          <Table className="h-3.5 w-3.5 text-[#6366f1]" />
-          <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#FAFAFA]">
+      <div className="flex items-center justify-between border-b border-primary/10 bg-slate-900/60 px-6 py-4">
+        <div className="flex items-center gap-3">
+          <Table className="h-5 w-5 text-primary" />
+          <span className="text-xs font-mono font-bold uppercase tracking-widest gradient-text">
             Evidence Grid
           </span>
-          <span className="rounded border border-[#27272A] bg-[#111113] px-2 py-0.5 text-[9px] font-mono text-[#A1A1AA] font-bold">
+          <span className="rounded-xl border border-primary/30 bg-primary-muted px-3.5 py-1.5 text-xs font-mono text-primary font-bold">
             {rows.length} rows
           </span>
         </div>
 
-        <div className="flex items-center gap-1.5">
+        <div className="flex items-center gap-2.5">
           <button
             onClick={handleExportCsv}
-            className="flex h-6 items-center gap-1 rounded border border-[#27272A] bg-[#161619] px-2 text-[9px] font-mono font-bold text-[#A1A1AA] hover:text-[#FAFAFA] hover:bg-[#27272A] cursor-pointer"
+            className="flex items-center gap-2 rounded-xl border border-slate-700/50 bg-slate-900/70 px-4 py-2.5 text-xs font-mono font-bold text-slate-300 hover:text-white hover:bg-slate-900 hover:border-primary/40 cursor-pointer transition-all"
           >
-            <Download className="h-3 w-3" />
+            <Download className="h-3.5 w-3.5" />
             <span>CSV</span>
           </button>
           <button
             onClick={handleExportJson}
-            className="flex h-6 items-center gap-1 rounded border border-[#27272A] bg-[#161619] px-2 text-[9px] font-mono font-bold text-[#A1A1AA] hover:text-[#FAFAFA] hover:bg-[#27272A] cursor-pointer"
+            className="flex items-center gap-2 rounded-xl border border-slate-700/50 bg-slate-900/70 px-4 py-2.5 text-xs font-mono font-bold text-slate-300 hover:text-white hover:bg-slate-900 hover:border-primary/40 cursor-pointer transition-all"
           >
-            <FileJson className="h-3 w-3" />
+            <FileJson className="h-3.5 w-3.5" />
             <span>JSON</span>
           </button>
         </div>
@@ -135,26 +135,26 @@ export function ResultSpreadsheet({ result }: ResultSpreadsheetProps) {
 
       {/* Database Monospace Grid */}
       <div className="flex-1 overflow-auto">
-        <table className="min-w-full divide-y divide-[#27272A] text-[11px] font-mono text-[#A1A1AA]">
-          <thead className="bg-[#09090B]/50 sticky top-0 z-10">
+        <table className="min-w-full divide-y divide-slate-700/50 text-xs font-mono text-slate-300">
+          <thead className="bg-slate-950/40 sticky top-0 z-10">
             <tr>
               {headers.map((h) => (
                 <th
                   key={h}
-                  className="whitespace-nowrap px-4 py-2 text-left font-bold text-[#FAFAFA] border-b border-[#27272A]"
+                  className="whitespace-nowrap px-6 py-3 text-left font-bold text-slate-100 border-b border-slate-700/50 bg-gradient-to-r from-primary-muted to-transparent"
                 >
                   {h}
                 </th>
               ))}
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#27272A] bg-[#111113]">
+          <tbody className="divide-y divide-slate-700/40 bg-slate-900/10">
             {rows.map((row, i) => (
-              <tr key={i} className="hover:bg-[#161619] transition-colors">
+              <tr key={i} className="hover:bg-primary-muted transition-colors">
                 {headers.map((h) => (
-                  <td key={h} className="whitespace-nowrap px-4 py-2 border-r border-[#27272a]/40 text-[#FAFAFA]">
+                  <td key={h} className="whitespace-nowrap px-6 py-3 border-r border-slate-700/30 text-slate-200">
                     {row[h] == null ? (
-                      <span className="text-[#A1A1AA]/30 italic">NULL</span>
+                      <span className="text-slate-500 italic">NULL</span>
                     ) : (
                       String(row[h])
                     )}
